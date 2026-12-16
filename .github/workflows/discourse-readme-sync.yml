@@ -14,8 +14,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
+      # No config file at this commit means bootstrap has just created the post from this
+      # same README, so there is nothing to sync and the steps below are skipped.
       - name: Parse README body
         id: readme
+        if: hashFiles('.github/community-config.json') != ''
         run: |
           BODY=$(awk '
             /^# / && !found { found=1; next }
@@ -29,6 +32,7 @@ jobs:
 
       - name: Check GTM gallery status
         id: gallery
+        if: hashFiles('.github/community-config.json') != ''
         run: |
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
             "https://tagmanager.google.com/api/gallery/owners/stape-io/templates/${{ github.event.repository.name }}")
@@ -40,6 +44,7 @@ jobs:
           echo "Gallery listed: $([ "$STATUS" = "200" ] && echo true || echo false)"
 
       - name: Update Discourse post
+        if: hashFiles('.github/community-config.json') != ''
         env:
           POST_ID: ${{ inputs.post_id }}
           API_KEY: ${{ secrets.COMMUNITY_API_KEY }}

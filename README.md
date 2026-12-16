@@ -25,7 +25,7 @@ These workflows require the following GitHub variables and secrets to be set at 
 - `check-changes.yml` — Detects whether the push touched template.tpl or README.md; outputs those flags plus commit message and URL for downstream jobs.
 - `discourse-bootstrap.yml` — On first run, creates a Discourse topic from the README and stores the resulting `COMMUNITY_TOPIC_ID` / `COMMUNITY_POST_ID` in `.github/community-config.json`; on later runs reads the IDs from that file and returns them.
 - `discourse-notify.yml` — Diffs template.tpl, asks Copilot CLI (model: auto) for a changelog summary, checks GTM Gallery status, and posts a new reply to the bootstrapped Discourse topic.
-- `discourse-readme-sync.yml` — Parses the README body, checks Gallery status, and PUTs an updated version (with GitHub + Gallery badges appended) onto the bootstrapped Discourse post.
+- `discourse-readme-sync.yml` — Parses the README body, checks Gallery status, and PUTs an updated version (with GitHub + Gallery badges appended) onto the bootstrapped Discourse post. Skipped on the first run, when `.github/community-config.json` does not exist yet, because bootstrap has just created the post from the same README.
 - `gallery-status.yml` — Compares current vs. desired GTM Gallery badge in README; if they differ, rewrites the badge block and commits the change back to the repo.
 
 ⏺️ Per-template caller workflows — `gtm-templates-specific-workflows/.github/workflows/`

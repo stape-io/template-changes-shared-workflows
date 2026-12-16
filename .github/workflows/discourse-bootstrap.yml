@@ -17,6 +17,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          # Branch tip, not the triggering commit: a re-run must see the config file
+          # saved by the first attempt, or it would create a second topic.
+          ref: ${{ github.ref_name }}
 
       - name: Check community config file
         id: check
